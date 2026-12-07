@@ -78,7 +78,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <p class="sub" style="font-weight:500;max-width:40ch">포스터 한 장에서 시작해 AI 영상, 3D 캐릭터, 단편 영화까지 — 장면을 만들고 움직이게 하는 쪽으로 걸어왔습니다.</p>
     <div class="meta">
       <span class="chip">영상 · 애니메이션</span>
-      <span class="chip o">작품 6편</span>
+      <span class="chip o">작품 7편</span>
     </div>
   </div>
   <div class="strip" aria-hidden="true"><div class="reel" id="reel"></div></div>
@@ -201,7 +201,7 @@ const M='media/';
 const flow=[
  {n:'1단계',h:'2D 그래픽',p:'한 장 안에 분위기와 정보를 담는 연습. 팀 포스터로 시작했습니다.',t:['Photoshop','포스터']},
  {n:'2단계',h:'AI 영상',p:'이미지를 움직이게. AI로 장면을 뽑고, 팀에서 사운드를 맡아 1분짜리 이야기로 묶었습니다.',t:['Kling AI','사운드','숏폼']},
- {n:'3단계',h:'3D 캐릭터',p:'남이 만든 장면이 아니라 내 캐릭터를. 모델링부터 리깅·셰이더·애니메이션까지 혼자.',t:['Blender','리깅','툰 셰이더']},
+ {n:'3단계',h:'3D 캐릭터 · 환경',p:'남이 만든 장면이 아니라 내 캐릭터와 공간을. 캐릭터는 리깅·애니메이션까지, 환경은 조명·렌더까지 혼자.',t:['Blender','리깅','툰 셰이더','환경']},
  {n:'4단계',h:'이야기 · 영화',p:'실사 촬영 현장에서 촬영 보조와 출연을 맡고, 59초 커피 영화제에 단편을 출품했습니다.',t:['실사 단편','촬영 보조','출연','영화제']}
 ];
 const works=[
@@ -210,6 +210,11 @@ const works=[
   gal:[1,2,3,4,5,6,7,8,9].map(i=>`doto-${i}.jpg`),
   pts:['35 파츠 · 84K 폴리곤 · 본 5개 · 3초 애니메이션','깔끔한 쿼드(4각형) 토폴로지 — 클레이·와이어프레임으로 확인','툰 셰이더: 빛 → 2단계 명암 → 단색 + 외곽선','애니메이션 「Hello, Cloud!」: 대기 → 흔들기 → 여운 → 복귀','문제 해결: 한쪽 눈이 안 보임 → 원인은 하이라이트 좌우 미반전 → 대칭 배치 + 눈 보강'],
   credit:'<b>최성우</b> — 기획 · 모델링 · 리깅 · 셰이딩 · 애니메이션'},
+ {id:'zaun',cat:'3d',label:'3D 환경 · 개인',title:'지하도시',img:'zaun_hero.jpg',
+  desc:'초록 화학 빛이 감도는 지하도시 한가운데, 시계탑과 돔이 있는 건물을 세운 3D 환경 작업.',tags:['Blender 5.2','EEVEE','환경 모델링','조명'],
+  gal:['zaun_hero.jpg','zaun_lowangle.jpg','zaun_wide.jpg','zaun_hero_clay.jpg'],
+  pts:['오브젝트 1,564개 · 약 4만 8천 폴리곤 · 재질 19종','카메라 3대로 연출: 정면(Hero) · 로우 앵글 · 와이드','조명 16개: 화학 빛(청록) + 창문·문 틈의 따뜻한 빛으로 색 대비','클레이 렌더로 형태만 따로 확인 (마지막 장)'],
+  credit:'<b>최성우</b> — 모델링 · 재질 · 조명 · 렌더'},
  {id:'chameleon',cat:'ai',label:'AI 애니메이션 · 팀',title:'카멜레온',img:'chameleon.jpg',video:'chameleon.mp4',len:'1:15',
   desc:'큰 도시에 처음 온 주인공이 비웃음 속에 하수구로 떨어졌다가 다시 발을 딛는 이야기.',tags:['AI 영상','사운드 담당','1분 15초'],
   pts:['3D 애니메이션 스타일의 AI 생성 장면으로 구성','맡은 역할: 오디오'],
@@ -233,7 +238,7 @@ const works=[
 const cats=[['all','전체'],['film','영상 · 영화'],['ai','AI 영상'],['3d','3D'],['2d','2D 그래픽']];
 const $=s=>document.querySelector(s);
 
-$('#reel').innerHTML=(()=>{const f=['doto-1.jpg','chameleon.jpg','moto.jpg','poster-1.jpg','doto-6.jpg','moto2.jpg','doto-3.jpg'];return [...f,...f].map(x=>`<img src="${M+x}" alt="" loading="lazy">`).join('')})();
+$('#reel').innerHTML=(()=>{const f=['doto-1.jpg','zaun_hero.jpg','chameleon.jpg','moto.jpg','poster-1.jpg','doto-6.jpg','moto2.jpg','doto-3.jpg'];return [...f,...f].map(x=>`<img src="${M+x}" alt="" loading="lazy">`).join('')})();
 
 $('#flowList').innerHTML=flow.map(s=>`<div class="step"><span class="n">${s.n}</span><h3>${s.h}</h3><p>${s.p}</p><div class="t">${s.t.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
 
