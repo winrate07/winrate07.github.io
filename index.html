@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최성우 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 밝고 단정한 학생 크리에이터의 상영 프로그램
+   IDEA: 영화제 상영 프로그램 — 작품마다 상영 카드, 흐름은 필름 스트립
+   PICTURE: 실제 작업 프레임을 이어 붙인 필름 스트립
+   COLOUR/TYPE: Doto의 우비 노랑 + 슬레이트 + 코랄 / Jua + Noto Sans KR
+   LAYOUT: 이름 → 필름 스트립 → 흐름 4단계 → 작업(분류 필터) → 도구 */
+:root{color-scheme:light dark;--sky:#7cc4ff;--mint:#8fe3b8;--lil:#b9a6ff;--pink:#ffb3c7;--bg:light-dark(#ffffff,#14171d);--ink:light-dark(#1f2330,#eef0f4);--mute:light-dark(#5b6170,#a7adbb);--yel:#ffd84d;--sl:light-dark(#2b3240,#222835);--co:#ff6b57;--card:light-dark(#f4f5f8,#1c2029);--line:light-dark(#e2e4ea,#2e3340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:62ch;margin:10px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Jua;font-size:22px;text-decoration:none;margin-right:auto}
+.logo b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--co);margin-left:6px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{text-decoration:none;color:var(--mute);font-weight:500}.top nav a:hover{color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home">최성우<b></b></a>
+  <nav><a href="#flow">흐름</a><a href="#works">작업</a><a href="#tools">도구</a><a href="#contact">연락</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--yel);color:#1f2330;padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.deco{position:absolute;right:max(4vw,10px);top:40px;width:min(42vw,460px);z-index:0;pointer-events:none}
+.deco .c{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:700px){.deco{opacity:.45;width:70vw;top:10px}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.hero h1{font-size:clamp(64px,13vw,168px);line-height:.95}
+.hero .sub{font-size:clamp(18px,2.2vw,24px);font-weight:700;margin:0}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#1f2330;color:#fff;font-size:14px;font-weight:500}
+.chip.o{background:transparent;color:#1f2330;border:1.5px solid #1f2330}
+.strip{margin-top:clamp(24px,4vw,44px);background:#1f2330;padding:18px 0;position:relative;overflow:hidden}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 14px,#ffd84d 14px 28px);opacity:.55}
+.strip::before{top:4px}.strip::after{bottom:4px}
+.reel{display:flex;gap:12px;width:max-content;animation:roll 60s linear infinite;padding:0 6px}
+.reel img{height:clamp(130px,20vw,230px);aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block}
+@keyframes roll{to{transform:translateX(-50%)}}
+.strip:hover .reel{animation-play-state:paused}
+</style>
+<section class="band hero" id="home">
+  <svg class="deco" viewBox="0 0 460 300" aria-hidden="true">
+    <circle cx="380" cy="70" r="58" fill="#ff6b57"/>
+    <circle cx="300" cy="200" r="34" fill="#7cc4ff"/>
+    <rect x="150" y="40" width="70" height="70" rx="18" fill="#b9a6ff" transform="rotate(14 185 75)"/>
+    <circle cx="430" cy="200" r="18" fill="#8fe3b8"/>
+    <g class="c"><path d="M190 190a34 34 0 0 1 64-14a28 28 0 0 1 44 22a24 24 0 0 1-8 47H196a30 30 0 0 1-6-55z" fill="#fff"/>
+    <circle cx="230" cy="214" r="5" fill="#1f2330"/><circle cx="256" cy="214" r="5" fill="#1f2330"/>
+    <circle cx="220" cy="226" r="6" fill="#ffb3c7"/><circle cx="266" cy="226" r="6" fill="#ffb3c7"/></g>
+    <path d="M110 150l-8 22M80 120l-8 22M130 230l-8 22M60 210l-8 22" stroke="#7cc4ff" stroke-width="7" stroke-linecap="round"/>
+  </svg>
+  <div class="wrap">
+    <p class="sub">영상 · AI 영상 · 3D 캐릭터 · 2D 그래픽</p>
+    <h1>최성우</h1>
+    <p class="sub" style="font-weight:500;max-width:40ch">포스터 한 장에서 시작해 AI 영상, 3D 캐릭터, 단편 영화까지 — 장면을 만들고 움직이게 하는 쪽으로 걸어왔습니다.</p>
+    <div class="meta">
+      <span class="chip">영상 · 애니메이션</span>
+      <span class="chip o">작품 6편</span>
+    </div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="reel" id="reel"></div></div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;counter-reset:s}
+#flow{background:light-dark(#eaf5ff,#151d29)}
+.step{background:var(--c);color:#1f2330;border-radius:22px;padding:24px;position:relative;box-shadow:0 10px 0 -2px color-mix(in srgb,var(--c) 55%,#1f2330)}
+.step:nth-child(1){--c:var(--yel)}.step:nth-child(2){--c:var(--co)}.step:nth-child(3){--c:var(--sky)}.step:nth-child(4){--c:var(--mint)}
+.step .n{font-family:Jua;font-size:15px;display:inline-block;background:#1f2330;color:#fff;border-radius:999px;padding:2px 12px}
+.step h3{font-size:26px;margin:6px 0 8px}
+.step p{margin:0;color:#2b3040;font-size:15px}
+.step .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.step .t span{font-size:13px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.6)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;border-top:3px solid #1f2330;border-right:3px solid #1f2330;transform:translateY(-50%) rotate(45deg);z-index:1}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="flow"><div class="wrap">
+  <h2>걸어온 방향</h2>
+  <p class="lead">멈춰 있는 그림에서 시작해, 그림을 움직이고, 직접 캐릭터를 만들고, 마지막엔 이야기를 찍는 쪽으로 넓혀 왔습니다. 작업 영역별로 묶은 흐름입니다.</p>
+  <div class="flow" id="flowList"></div>
+</div></section>
+
+<style>
+#works{background:var(--sl);color:#eef0f4}
+#works .lead{color:#b9bfcc}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 26px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #4a5263;background:transparent;color:#eef0f4;font-weight:500}
+.filters button[aria-pressed=true]{background:var(--c,var(--yel));border-color:var(--c,var(--yel));color:#1f2330}
+.filters [data-c=ai]{--c:var(--co)}.filters [data-c='3d']{--c:var(--sky)}.filters [data-c='2d']{--c:var(--pink)}.filters [data-c=film]{--c:var(--mint)}
+.filters button:not([aria-pressed=true]):hover{border-color:var(--c,var(--yel))}
+.filters small{opacity:.7;margin-left:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.work{--c:var(--yel);background:#1f2533;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:0;padding:0;text-align:left;color:inherit;transition:transform .2s}
+.work:hover{transform:translateY(-4px)}
+.work .img{position:relative;aspect-ratio:16/10;background:#11151d}
+.work .img img{width:100%;height:100%;object-fit:cover;display:block}
+.work .play{position:absolute;left:14px;bottom:14px;background:var(--c);color:#1f2330;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.work .body{padding:18px 20px 22px;display:grid;gap:8px}
+.work[data-cat=ai]{--c:var(--co)}.work[data-cat='3d']{--c:var(--sky)}.work[data-cat='2d']{--c:var(--pink)}.work[data-cat=film]{--c:var(--mint)}
+.work .body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 18%,#1f2533),#1f2533 70%)}
+.work .cat{font-size:13px;font-weight:700;justify-self:start;background:var(--c);color:#1f2330;padding:3px 11px;border-radius:999px}
+.work h3{font-size:25px}
+.work p{margin:0;color:#b9bfcc;font-size:15px}
+.work .tags{display:flex;flex-wrap:wrap;gap:6px}.work .tags span{font-size:12.5px;padding:2px 9px;border-radius:999px;background:#2b3345;color:#dfe3ea}
+.ytcard{aspect-ratio:16/10;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 25% 30%,#ffb3c7 0 18%,transparent 19%),radial-gradient(circle at 80% 75%,#ffd84d 0 14%,transparent 15%),var(--mint);color:#1f2330;gap:6px}
+.ytcard.alt{background:radial-gradient(circle at 78% 28%,#ff6b57 0 16%,transparent 17%),radial-gradient(circle at 20% 78%,#7cc4ff 0 13%,transparent 14%),var(--yel)}
+.ytcard b{font-family:Jua;font-size:clamp(36px,5vw,46px);font-weight:400}.ytcard span{font-size:14px;opacity:.8}
+</style>
+<section class="band" id="works"><div class="wrap">
+  <h2>작업</h2>
+  <p class="lead">카드를 누르면 영상 재생 또는 전체 페이지를 볼 수 있습니다.</p>
+  <div class="filters" id="filters" role="group" aria-label="분류"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+#tools{background:var(--lil);color:#1f2330}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:24px}
+.tl div{background:#fff;color:#1f2330;border-radius:18px;padding:18px 20px;border:3px solid #1f2330;box-shadow:6px 6px 0 #1f2330}
+.tl div:nth-child(1){background:var(--sky)}.tl div:nth-child(2){background:var(--co)}.tl div:nth-child(3){background:var(--yel)}.tl div:nth-child(4){background:var(--mint)}
+.tl b{display:block;font-size:18px}.tl span{color:#2b3040;font-size:14px}
+footer{padding:28px max(5vw,16px);text-align:center;background:var(--co);color:#1f2330;font-weight:700;font-size:14px}
+</style>
+<section class="band" id="tools"><div class="wrap">
+  <h2>쓰는 도구</h2>
+  <div class="tl">
+    <div><b>Blender 5.2</b><span>모델링 · 리깅 · 툰 셰이더 · 애니메이션</span></div>
+    <div><b>Kling AI 3.0</b><span>AI 영상 생성</span></div>
+    <div><b>Photoshop</b><span>포스터 · 2D 그래픽</span></div>
+    <div><b>오디오 · 편집</b><span>팀 작업 「카멜레온」 사운드 담당</span></div>
+  </div>
+</div></section>
+<style>
+#contact{background:var(--sl);color:#eef0f4}
+#contact h2 span{color:var(--yel)}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.ct a{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-radius:20px;padding:22px 24px;color:#1f2330;border:3px solid #1f2330;box-shadow:6px 6px 0 #11151d}
+.ct a:nth-child(1){background:var(--yel)}.ct a:nth-child(2){background:var(--sky)}
+.ct small{font-size:14px;font-weight:700}.ct b{font-family:Jua;font-weight:400;font-size:clamp(22px,3.4vw,34px);overflow-wrap:anywhere;white-space:nowrap}
+.ct a:nth-child(2) b{white-space:normal}
+@media(max-width:640px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2><span>최성우</span>에게 연락하기</h2>
+  <div class="ct">
+    <a href="tel:01068884472"><small>전화</small><b>010-6888-4472</b></a>
+    <a href="mailto:choisungwooda@gmail.com"><small>이메일</small><b>choisungwooda@gmail.com</b></a>
+  </div>
+</div></section>
+<footer>최성우 · 010-6888-4472 · choisungwooda@gmail.com</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.88);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;width:min(1080px,100%);max-height:94vh;overflow:auto;position:relative}
+.box .media{background:#000}
+.box video{width:100%;max-height:68vh;display:block;background:#000}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal img{flex:0 0 100%;width:100%;scroll-snap-align:center;display:block;object-fit:contain;max-height:68vh;background:#000}
+.gnav{display:flex;justify-content:center;align-items:center;gap:12px;padding:10px;background:#000;color:#fff}
+.gnav button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:#1b1f27;color:#fff;font-size:18px}
+.info{padding:22px 26px 28px;display:grid;gap:12px}
+.info h3{font-size:30px}.info .cat{color:var(--co);font-weight:700;font-size:14px}
+.info ul{margin:0;padding-left:20px;color:var(--mute)}.info li{margin:3px 0}
+.info .credit{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.info .credit b{color:var(--ink)}
+.info a.btn{justify-self:start;background:var(--co);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:700}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:22px;z-index:2}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box" id="box"></div></div>
+
+<script>
+{
+const M='media/';
+const flow=[
+ {n:'1단계',h:'2D 그래픽',p:'한 장 안에 분위기와 정보를 담는 연습. 팀 포스터로 시작했습니다.',t:['Photoshop','포스터']},
+ {n:'2단계',h:'AI 영상',p:'이미지를 움직이게. AI로 장면을 뽑고, 팀에서 사운드를 맡아 1분짜리 이야기로 묶었습니다.',t:['Kling AI','사운드','숏폼']},
+ {n:'3단계',h:'3D 캐릭터',p:'남이 만든 장면이 아니라 내 캐릭터를. 모델링부터 리깅·셰이더·애니메이션까지 혼자.',t:['Blender','리깅','툰 셰이더']},
+ {n:'4단계',h:'이야기 · 영화',p:'실사 촬영 현장에서 촬영 보조와 출연을 맡고, 59초 커피 영화제에 단편을 출품했습니다.',t:['실사 단편','촬영 보조','출연','영화제']}
+];
+const works=[
+ {id:'doto',cat:'3d',label:'3D 캐릭터 · 개인',title:'Doto',img:'doto-1.jpg',
+  desc:'비를 좋아하는 소녀가 구름 친구에게 인사하는 오리지널 3D 캐릭터.',tags:['Blender 5.2','리깅','툰 셰이더','3초 애니'],
+  gal:[1,2,3,4,5,6,7,8,9].map(i=>`doto-${i}.jpg`),
+  pts:['35 파츠 · 84K 폴리곤 · 본 5개 · 3초 애니메이션','깔끔한 쿼드(4각형) 토폴로지 — 클레이·와이어프레임으로 확인','툰 셰이더: 빛 → 2단계 명암 → 단색 + 외곽선','애니메이션 「Hello, Cloud!」: 대기 → 흔들기 → 여운 → 복귀','문제 해결: 한쪽 눈이 안 보임 → 원인은 하이라이트 좌우 미반전 → 대칭 배치 + 눈 보강'],
+  credit:'<b>최성우</b> — 기획 · 모델링 · 리깅 · 셰이딩 · 애니메이션'},
+ {id:'chameleon',cat:'ai',label:'AI 애니메이션 · 팀',title:'카멜레온',img:'chameleon.jpg',video:'chameleon.mp4',len:'1:15',
+  desc:'큰 도시에 처음 온 주인공이 비웃음 속에 하수구로 떨어졌다가 다시 발을 딛는 이야기.',tags:['AI 영상','사운드 담당','1분 15초'],
+  pts:['3D 애니메이션 스타일의 AI 생성 장면으로 구성','맡은 역할: 오디오'],
+  credit:'감독 최은호 · AI 영상 이혜성 · <b>오디오 최성우</b> · 편집 박서하'},
+ {id:'moto',cat:'ai',label:'AI 애니메이션',title:'오토바이와 소녀',img:'moto.jpg',video:'moto.mp4',len:'0:59',
+  desc:'빨간 오토바이를 타고 시골집에 온 소녀가 오래된 편지와 사진을 발견하는 회상 이야기.',tags:['AI 영상','2D 애니 톤','59초'],
+  pts:['노을빛 2D 애니메이션 톤으로 통일한 컷 구성','오토바이 · 편지 · 사진으로 과거와 현재를 잇는 연출']},
+ {id:'sfb',cat:'film',label:'실사 단편 · 촬영 보조 · 출연',title:'SFB 7731',yt:'https://youtu.be/KA0wv4-I7IA',ytS:'실사 단편',alt:1,
+  desc:'현장에서 촬영 보조를 맡고, 등장인물로 직접 출연한 실사 단편.',tags:['실사','촬영 보조','출연','YouTube'],
+  pts:['맡은 역할: 현장 촬영 보조 · 등장인물 출연','카메라 뒤와 앞 양쪽에서 실사 현장을 경험','YouTube 채널 「석환」에 공개'],
+  credit:'<b>최성우</b> — 촬영 보조 · 출연'},
+ {id:'dejavu',cat:'film',label:'단편 영화 · 영화제 출품',title:'데자뷰',yt:'https://youtu.be/e5dsnLFCz5U',ytS:'59초 커피 영화제',
+  desc:'59초 커피 영화제 출품작. 59초 안에 끝나는 실사 단편.',tags:['실사','59초 영화제','YouTube'],
+  pts:['정해진 59초 안에 이야기를 완결하는 형식','YouTube 채널 「석환」에 공개']},
+ {id:'poster',cat:'2d',label:'2D 그래픽 · 팀',title:'공원에서 즐기는 봄!',img:'poster-1.jpg',
+  desc:'돗자리 위에 펼쳐진 봄의 맛 — 벚꽃 공원 피크닉 음식을 한 장에 담은 A3 포스터.',tags:['Photoshop','A3 포스터','일러스트'],
+  gal:['poster-1.jpg'],
+  pts:['벚꽃 · 분홍 타일 · 흰곰 셰프로 봄 분위기 통일','피자 · 와플 · 핫도그 등 음식마다 라벨을 붙인 메뉴판 구성'],
+  credit:'팀 「공즐봄」 — <b>최성우</b> · 이혜성'}
+];
+const cats=[['all','전체'],['film','영상 · 영화'],['ai','AI 영상'],['3d','3D'],['2d','2D 그래픽']];
+const $=s=>document.querySelector(s);
+
+$('#reel').innerHTML=(()=>{const f=['doto-1.jpg','chameleon.jpg','moto.jpg','poster-1.jpg','doto-6.jpg','moto2.jpg','doto-3.jpg'];return [...f,...f].map(x=>`<img src="${M+x}" alt="" loading="lazy">`).join('')})();
+
+$('#flowList').innerHTML=flow.map(s=>`<div class="step"><span class="n">${s.n}</span><h3>${s.h}</h3><p>${s.p}</p><div class="t">${s.t.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+let cur='all';
+const card=w=>`<button class="work" data-id="${w.id}" data-cat="${w.cat}" aria-label="${w.title} 열기">
+  ${w.yt?`<div class="ytcard${w.alt?' alt':''}"><b>${w.title}</b><span>${w.ytS}</span><span>▶ YouTube에서 보기</span></div>`
+   :`<div class="img"><img src="${M+w.img}" alt="${w.title}" loading="lazy">${w.video?`<span class="play">▶ ${w.len}</span>`:''}</div>`}
+  <div class="body"><span class="cat">${w.label}</span><h3>${w.title}</h3><p>${w.desc}</p><div class="tags">${w.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></button>`;
+function render(){
+  $('#filters').innerHTML=cats.map(([k,v])=>{const n=k==='all'?works.length:works.filter(w=>w.cat===k).length;return `<button data-c="${k}" aria-pressed="${k===cur}">${v}<small>${n}</small></button>`}).join('');
+  $('#grid').innerHTML=works.filter(w=>cur==='all'||w.cat===cur).map(card).join('');
+}
+render();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();try{localStorage.setItem('cat',cur)}catch(_){}});
+try{const c=localStorage.getItem('cat');if(c&&cats.some(x=>x[0]===c)){cur=c;render()}}catch(_){}
+
+const modal=$('#modal'),box=$('#box');let last=null;
+function open(id){
+  const w=works.find(x=>x.id===id);if(!w)return;
+  let media='';
+  if(w.video)media=`<div class="media"><video controls playsinline preload="metadata" poster="${M+w.img}" src="${M+w.video}"></video></div>`;
+  else if(w.gal)media=`<div class="media"><div class="gal" id="gal" tabindex="0">${w.gal.map((g,i)=>`<img src="${M+g}" alt="${w.title} ${i+1}" loading="lazy">`).join('')}</div>${w.gal.length>1?`<div class="gnav"><button id="gp" aria-label="이전">‹</button><span id="gc">1 / ${w.gal.length}</span><button id="gn" aria-label="다음">›</button></div>`:''}</div>`;
+  box.innerHTML=`<button class="x" id="x" aria-label="닫기">×</button>${media}<div class="info"><span class="cat">${w.label}</span><h3 id="mt">${w.title}</h3><p style="margin:0">${w.desc}</p><ul>${w.pts.map(p=>`<li>${p}</li>`).join('')}</ul>${w.yt?`<a class="btn" href="${w.yt}" target="_blank" rel="noopener">YouTube에서 보기</a>`:''}${w.credit?`<div class="credit">${w.credit}</div>`:''}</div>`;
+  last=document.activeElement;modal.classList.add('on');document.body.style.overflow='hidden';$('#x').focus();
+  const g=$('#gal');
+  if(g&&w.gal.length>1){
+    const go=d=>{const i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:(i+d)*g.clientWidth,behavior:'smooth'})};
+    $('#gp').onclick=()=>go(-1);$('#gn').onclick=()=>go(1);
+    g.addEventListener('scroll',()=>{$('#gc').textContent=`${Math.round(g.scrollLeft/g.clientWidth)+1} / ${w.gal.length}`});
+    modal._go=go;
+  } else modal._go=null;
+}
+function close(){const v=box.querySelector('video');if(v)v.pause();modal.classList.remove('on');document.body.style.overflow='';box.innerHTML='';if(last)last.focus()}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.work');if(b)open(b.dataset.id)});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.id==='x')close()});
+document.addEventListener('keydown',e=>{if(!modal.classList.contains('on'))return;if(e.key==='Escape')close();if(modal._go&&e.key==='ArrowRight')modal._go(1);if(modal._go&&e.key==='ArrowLeft')modal._go(-1)});
+}
+</script>
+</body>
+</html>
